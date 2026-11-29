@@ -167,30 +167,16 @@ Further improvements and deployment enhancements are planned.
 
 ---
 
-##  Project Information
-
-**Project Name:** Smart Ration Dispenser
-
-**Domain:** Internet of Things (IoT), Embedded Systems and Full-Stack Development
-
-**Database:** MySQL
-
-**Backend:** Node.js and Express.js
-
-**Controller:** ESP32
-
-**Application:** Web-Based Management System
-
-##  Project Demonstration & Proof
+## 📸 Project Demonstration & Proof
 
 ### 1. Main Website
-![Main Website](screenshots/homepage.png)
+![Main Website](screenshots/Homepage.jpeg)
 
 ### 2. Commodities Management
-![Commodities Page](screenshots/commodities.png)
+![Commodities Page](screenshots/commodities.jpeg)
 
 ### 3. Final Hardware Prototype
-![Final Prototype](screenshots/final-prototype.jpg)
+![Final Prototype](screenshots/final_prototype.jpeg)
 
 ## 🤝 Acknowledgement
 
