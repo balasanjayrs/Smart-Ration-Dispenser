@@ -181,7 +181,16 @@ Further improvements and deployment enhancements are planned.
 
 **Application:** Web-Based Management System
 
----
+##  Project Demonstration & Proof
+
+### 1. Main Website
+![Main Website](screenshots/homepage.png)
+
+### 2. Commodities Management
+![Commodities Page](screenshots/commodities.png)
+
+### 3. Final Hardware Prototype
+![Final Prototype](screenshots/final-prototype.jpg)
 
 ## 🤝 Acknowledgement
 
