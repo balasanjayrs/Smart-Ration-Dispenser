@@ -170,7 +170,7 @@ Further improvements and deployment enhancements are planned.
 ## 📸 Project Demonstration & Proof
 
 ### 1. Main Website
-![Main Website](screenshots/Homepage.jpeg)
+![Main Website](./screenshots/Homepage.jpeg)
 
 ### 2. Commodities Management
 ![Commodities Page](screenshots/commodities.jpeg)
