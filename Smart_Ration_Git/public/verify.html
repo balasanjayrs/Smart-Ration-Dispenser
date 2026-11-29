@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Card Verification</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Government Header -->
+    <header class="gov-header">
+        <img src="banner.png" alt="Government of Tamil Nadu">
+    </header>
+
+    <!-- Logout Button -->
+    <button id="logoutButton" class="logout-button">
+        LOGOUT
+    </button>
+
+
+    <!-- Main Section -->
+    <main class="main-section">
+
+        <!-- Project Name -->
+        <div class="project-title">
+            <h1>SMART RATION</h1>
+            <h2>DISPENSER SYSTEM</h2>
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- SMART CARD VERIFICATION -->
+        <!-- ========================= -->
+
+        <div class="verify-card">
+
+            <div class="verify-header">
+                <h2>Smart Card Verification</h2>
+                <p>Please scan your smart ration card</p>
+            </div>
+
+
+            <!-- Scan Area -->
+            <div class="scan-area" id="scanArea">
+
+                <div class="scan-icon">🪪</div>
+
+                <h3 id="scanTitle">
+                    Scan Smart Card
+                </h3>
+
+                <p id="hardwareWaitingText" style="color:#16823b; font-weight:bold;">
+                    ⏳ Waiting for a card tap on the RFID reader...
+                </p>
+
+                <hr style="margin:18px 0; border:none; border-top:1px solid #ddd;">
+
+                <p id="scanText" style="font-size:13px; color:#888;">
+                    Or test manually without hardware:
+                </p>
+
+                <input
+                    type="text"
+                    id="cardNumberInput"
+                    placeholder="e.g. RC1001"
+                    style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:15px;"
+                >
+
+                <button
+                    type="button"
+                    id="scanButton">
+                    SCAN SMART CARD (MANUAL)
+                </button>
+
+                <p id="verifyError" style="color:#c9001b; text-align:center; font-size:14px; margin-top:12px;"></p>
+
+            </div>
+
+
+            <!-- Scanning Message -->
+            <div
+                class="scanning-message"
+                id="scanningMessage">
+
+                <div class="loader"></div>
+
+                <p>
+                    Scanning Smart Card...
+                </p>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- SMART CARD DETAILS -->
+            <!-- ========================= -->
+
+            <div
+                class="card-details"
+                id="cardDetails">
+
+                <div class="verified-title">
+                    <span>✓</span>
+                    Smart Card Verified
+                </div>
+
+                <h3>
+                    SMART CARD DETAILS
+                </h3>
+
+
+                <div class="detail-row">
+                    <span>Name</span>
+                    <strong id="cardName">-</strong>
+                </div>
+
+
+                <div class="detail-row">
+                    <span>Smart Card No.</span>
+                    <strong id="cardNumber">-</strong>
+                </div>
+
+
+                <div class="detail-row">
+                    <span>Card Type</span>
+                    <strong id="cardType">-</strong>
+                </div>
+
+
+                <div class="detail-row">
+                    <span>Family Members</span>
+                    <strong id="cardFamilyCount">-</strong>
+                </div>
+
+
+                <div class="detail-row">
+                    <span>Address</span>
+                    <strong id="cardAddress">-</strong>
+                </div>
+
+
+                <div class="detail-row" id="duesRow" style="display:none;">
+                    <span>Pending Dues</span>
+                    <strong id="cardDues" style="color:#b40016;">-</strong>
+                </div>
+
+
+                <!-- Continue Button -->
+                <button
+                    type="button"
+                    class="continue-btn"
+                    id="continueButton">
+
+                    CONTINUE
+
+                </button>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- FAMILY MEMBERS SECTION -->
+            <!-- ========================= -->
+
+            <div
+                class="family-section"
+                id="familySection">
+
+                <div class="family-header">
+
+                    <h2>
+                        Family Members
+                    </h2>
+
+                    <p>
+                        Select the member whose fingerprint
+                        you want to verify
+                    </p>
+
+                </div>
+
+
+                <!-- Family members are inserted here by script.js, built from the real scanned card -->
+                <div id="familyMemberList"></div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- FINGERPRINT SECTION -->
+            <!-- ========================= -->
+
+            <div
+                class="fingerprint-section"
+                id="fingerprintSection">
+
+                <div class="fingerprint-header">
+
+                    <h2>
+                        Fingerprint Verification
+                    </h2>
+
+                    <p>
+                        Verify the selected family member
+                    </p>
+
+                </div>
+
+
+                <!-- Selected Member -->
+                <div class="selected-member">
+
+                    <span>
+                        Selected Member
+                    </span>
+
+                    <strong id="selectedMemberName">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <!-- Fingerprint Scanner -->
+                <div
+                    class="fingerprint-scanner"
+                    id="fingerprintScanner">
+
+                    <div class="fingerprint-icon">
+                        🖐️
+                    </div>
+
+                    <h3>
+                        Place Finger
+                    </h3>
+
+                    <p>
+                        Place the selected member's
+                        finger on the scanner
+                    </p>
+
+
+                    <button
+                        type="button"
+                        id="fingerprintButton">
+
+                        SCAN FINGERPRINT
+
+                    </button>
+
+                </div>
+
+
+                <!-- Fingerprint Scanning -->
+                <div
+                    class="fingerprint-scanning"
+                    id="fingerprintScanning">
+
+                    <div class="fingerprint-loader">
+                        🖐️
+                    </div>
+
+                    <h3>
+                        Scanning Fingerprint...
+                    </h3>
+
+                    <p>
+                        Please keep your finger steady
+                    </p>
+
+                </div>
+
+
+                <!-- Fingerprint Verification -->
+                <div
+                    class="fingerprint-verifying"
+                    id="fingerprintVerifying">
+
+                    <div class="verify-loader"></div>
+
+                    <h3>
+                        Verifying Fingerprint...
+                    </h3>
+
+                    <p>
+                        Matching biometric data
+                    </p>
+
+                </div>
+
+
+                <!-- Fingerprint Success -->
+                <div
+                    class="fingerprint-success"
+                    id="fingerprintSuccess">
+
+                    <img id="verifiedMemberPhoto" src="" alt="Member photo" style="display:none; width:120px; height:120px; object-fit:cover; border-radius:50%; border:4px solid #16823b; margin:0 auto 15px; display:block;">
+
+                    <div class="success-check">
+                        ✓
+                    </div>
+
+                    <h2>
+                        Fingerprint Verified!
+                    </h2>
+
+                    <p id="verifiedMemberName" style="font-weight:bold;">
+                        Identity successfully verified.
+                    </p>
+
+                    <div class="success-animation">
+                        ✓ Identity Confirmed
+                    </div>
+
+                </div>
+
+
+                <!-- Fingerprint Wrong -->
+                <div
+                    class="fingerprint-error"
+                    id="fingerprintError">
+
+                    <img id="failedMemberPhoto" src="" alt="Member photo" style="display:none; width:120px; height:120px; object-fit:cover; border-radius:50%; border:4px solid #c9001b; margin:0 auto 15px; opacity:0.6;">
+
+                    <div class="error-cross">
+                        ✕
+                    </div>
+
+                    <h2>
+                        Fingerprint Not Matched
+                    </h2>
+
+                    <p>
+                        The fingerprint does not match
+                        the selected family member.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="retryFingerprint">
+
+                        TRY AGAIN
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment - Smart Ration Dispenser</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Government Header -->
+    <header class="gov-header">
+
+        <img src="banner.png" alt="Government of Tamil Nadu">
+
+    </header>
+
+
+    <!-- Logout Button -->
+    <button id="logoutButton" class="logout-button">
+        LOGOUT
+    </button>
+
+
+    <!-- Main Section -->
+    <main class="main-section">
+
+        <!-- Project Title -->
+        <div class="project-title">
+
+            <h1>SMART RATION</h1>
+
+            <h2>DISPENSER SYSTEM</h2>
+
+        </div>
+
+
+        <!-- Payment Card -->
+        <div class="payment-card">
+
+            <div class="payment-header">
+
+                <h2>Payment</h2>
+
+                <p>Complete your ration purchase</p>
+
+            </div>
+
+
+            <!-- Bill Summary -->
+            <div class="bill-section">
+
+                <h3>Bill Summary</h3>
+
+                <div id="billItems"></div>
+
+                <div class="bill-total">
+
+                    <span>Total Amount</span>
+
+                    <strong id="paymentTotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Payment Method Toggle -->
+            <div class="payment-method-toggle" style="display:flex; gap:10px; margin-top:20px;">
+                <button type="button" id="showUpiButton" class="payment-method-tab" style="flex:1; background:#c9001b;">
+                    UPI
+                </button>
+                <button type="button" id="showCashButton" class="payment-method-tab" style="flex:1; background:#888;">
+                    CASH IN HAND
+                </button>
+            </div>
+
+
+            <!-- QR Payment -->
+            <div class="qr-section" id="upiSection">
+
+                <h3>Scan & Pay</h3>
+
+                <p>Scan the QR code using any UPI app</p>
+
+                <div class="qr-box">
+
+                    <!-- Dummy QR -->
+                    <img
+                        src="qr.png"
+                        alt="UPI QR Code"
+                    >
+
+                </div>
+
+                <p class="upi-text">
+                    UPI ID: <b>smartration@upi</b>
+                </p>
+
+            </div>
+
+
+            <!-- Cash Payment -->
+            <div class="qr-section" id="cashSection" style="display:none;">
+
+                <h3>Pay with Cash</h3>
+
+                <p>Enter the amount received in hand</p>
+
+                <input
+                    type="number"
+                    id="cashReceivedInput"
+                    placeholder="Amount received (₹)"
+                    style="width:100%; padding:12px; margin:10px 0; border:1px solid #ccc; border-radius:8px; font-size:15px;"
+                >
+
+                <p id="changeDueText" style="font-weight:bold; color:#333;"></p>
+
+            </div>
+
+
+            <!-- Payment Button -->
+            <button
+                id="confirmPaymentButton"
+                class="payment-confirm-button"
+            >
+                PAYMENT COMPLETED
+            </button>
+
+
+            <p id="paymentMessage"></p>
+
+
+            <!-- Dispensing progress (real hardware) -->
+            <div id="dispensingSection" style="display:none; text-align:center; margin-top:20px; padding:20px; border:1px solid #ddd; border-radius:12px; background:#fff9e6;">
+                <div class="loader" style="margin:0 auto 12px;"></div>
+                <h3 style="color:#b40016;">Dispensing your ration...</h3>
+                <p id="dispensingProgressText" style="color:#555;">Starting...</p>
+            </div>
+
+
+            <!-- Success -->
+            <div
+                id="paymentSuccess"
+                class="payment-success"
+            >
+
+                <div class="success-icon">✓</div>
+
+                <h3>Payment Successful!</h3>
+
+                <p>
+                    Your ration order has been confirmed.
+                </p>
+
+                <button
+                    id="finishButton"
+                    class="finish-button"
+                >
+                    FINISH
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

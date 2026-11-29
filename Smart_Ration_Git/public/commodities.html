@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Ration - Commodities</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Government Header -->
+    <header class="gov-header">
+
+        <img src="banner.png" alt="Government of Tamil Nadu">
+
+    </header>
+
+
+    <!-- Logout Button -->
+    <button id="logoutButton" class="logout-button">
+        LOGOUT
+    </button>
+
+
+    <!-- Main Section -->
+    <main class="main-section">
+
+        <!-- Project Name -->
+        <div class="project-title">
+
+            <h1>SMART RATION</h1>
+
+            <h2>DISPENSER SYSTEM</h2>
+
+        </div>
+
+
+        <!-- Commodity Card -->
+        <div class="commodity-card">
+
+            <div class="commodity-header">
+
+                <h2>Select Commodities</h2>
+
+                <p>
+                    Choose the required commodities and quantity
+                </p>
+
+            </div>
+
+
+            <!-- User Information -->
+            <div class="user-info">
+
+                <div>
+                    <span>Name</span>
+                    <strong id="userName">-</strong>
+                </div>
+
+                <div>
+                    <span>Smart Card No.</span>
+                    <strong id="userCardNumber">-</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Commodity List (built by script.js from your products + category_quota tables) -->
+
+            <div class="commodity-list" id="commodityList">
+                <p style="text-align:center; color:#666;">Loading commodities...</p>
+            </div>
+
+
+            <!-- Total -->
+            <div class="total-section">
+
+                <span>Total Amount</span>
+
+                <strong id="totalAmount">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <!-- Next Button -->
+            <button
+                type="button"
+                id="paymentButton"
+                class="payment-button"
+            >
+                PROCEED TO PAYMENT
+            </button>
+
+
+            <p
+                id="commodityError"
+                class="commodity-error"
+            ></p>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
